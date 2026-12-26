@@ -1,6 +1,6 @@
 {
   "name": "askpull",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Collect answers and citations from ChatGPT, Gemini, Doubao, DeepSeek and other AI platforms with the AskPull API",
   "type": "module",
   "main": "./index.js",
