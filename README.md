@@ -12,6 +12,8 @@ Collect the answers people actually see in Doubao, DeepSeek, Qwen, Yuanbao, Chat
 | [n8n](n8n) | An n8n workflow: quote, collect, one row per answer |
 | [mcp](mcp) | Settings for Claude Code, Cursor and VS Code |
 
+In their own repositories: [n8n node](https://github.com/askpull/n8n-nodes-askpull), [LangChain package](https://github.com/askpull/langchain-askpull) and [Dify plugin](https://github.com/askpull/dify-plugin-askpull) (waiting for review by the Dify Marketplace).
+
 ## Start
 
 1. Create a key in the [console](https://askpull.app/console#/keys). New accounts get $0.20 of trial credit, with a daily limit shared by all trial accounts.

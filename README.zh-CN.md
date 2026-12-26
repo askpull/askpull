@@ -12,6 +12,8 @@
 | [n8n](n8n) | n8n 工作流：先报价，再采集，每条回答一行 |
 | [mcp](mcp) | Claude Code、Cursor 和 VS Code 的配置 |
 
+另有独立仓库：[n8n 节点](https://github.com/askpull/n8n-nodes-askpull)、[LangChain 工具包](https://github.com/askpull/langchain-askpull)和 [Dify 插件](https://github.com/askpull/dify-plugin-askpull)（等 Dify 插件市场审核）。
+
 ## 开始使用
 
 1. 在[控制台](https://askpull.app/console#/keys)创建密钥。新账户有 $0.20 试用额度，所有试用账户共用每日总额度。
