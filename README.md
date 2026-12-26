@@ -1,0 +1,47 @@
+# AskPull clients and examples
+
+Collect the answers people actually see in ChatGPT, Gemini, Perplexity, Google AI Overviews, Doubao, DeepSeek, Qwen, Yuanbao and other AI platforms, with their sources, citations and search queries as JSON.
+
+[Website](https://askpull.app/en) · [Docs](https://askpull.app/en/docs) · [Guides](https://askpull.app/en/guides) · [Prices](https://askpull.app/en/pricing) · [中文说明](README.zh-CN.md)
+
+| Folder | What it is |
+| --- | --- |
+| [python](python) | Python client, no dependencies, Python 3.9+ |
+| [node](node) | Node client with types, no dependencies, Node 18+ |
+| [examples](examples) | Complete scripts: citations, Doubao app and website, brand mention rate |
+| [n8n](n8n) | An n8n workflow: quote, collect, one row per answer |
+| [mcp](mcp) | Settings for Claude Code, Cursor and VS Code |
+
+## Start
+
+1. Create a key in the [console](https://askpull.app/console#/keys). New accounts get $0.20 of trial credit, with a daily limit shared by all trial accounts.
+2. Put it in your environment. Never commit it.
+
+```bash
+pip install askpull   # Node: npm install askpull
+export ASKPULL_KEY="ap_..."
+```
+
+```python
+from askpull import AskPull
+
+client = AskPull()
+answers = client.ask(
+    max_price=0.01,  # USD. Nothing is submitted when the quote is higher.
+    prompt="What is the best CRM for a small business with five salespeople?",
+    engines=["chatgpt.web"],
+)
+for answer in answers:
+    if answer["result"]:
+        print(answer["result"]["text"])
+        print([s["url"] for s in answer["result"]["sources"] or [] if s["cited"]])
+```
+
+## Good to know
+
+- `cited` is `true` when the answer cites a page, `false` when the platform only found it and `null` when the platform does not say.
+- Failed captures, refusals and missing answers are free.
+- AI answers change from one run to the next. To measure a rate, use `samples` and collect at least 30 answers per platform.
+- Answers are kept for 7 days, so save what you need.
+
+AskPull is not affiliated with the AI platforms named here. The code in this repository is under the [MIT license](LICENSE). Using the API is covered by the [Terms of Service](https://askpull.app/en/terms).

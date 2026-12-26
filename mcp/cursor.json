@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "askpull": {
+      "url": "https://mcp.askpull.app/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:ASKPULL_KEY}"
+      }
+    }
+  }
+}

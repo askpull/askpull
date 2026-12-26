@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "AskPull",
+  "description": "Python and Node clients, examples and an n8n workflow for the AskPull API, which collects answers, sources and citations from ChatGPT, Gemini, Perplexity, Doubao, DeepSeek, Qwen and other AI platforms.",
+  "excludeFiles": ["README.zh-CN.md", "LICENSE"],
+  "rules": [
+    "Get a free quote from POST /v1/answers/quote before submitting, and send its price in the X-Max-Price header.",
+    "Send an Idempotency-Key with every submission and reuse it when retrying.",
+    "Read the API key from the ASKPULL_KEY environment variable. Never write it into code.",
+    "A source backs the answer only when cited is true. false means found but not cited, and null means the platform does not say.",
+    "Collect at least 30 answers per platform before reporting a mention or citation rate."
+  ]
+}

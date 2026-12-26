@@ -1,0 +1,44 @@
+{
+  "name": "askpull",
+  "version": "0.1.0",
+  "description": "Collect answers and citations from ChatGPT, Gemini, Doubao, DeepSeek and other AI platforms with the AskPull API",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "chatgpt",
+    "doubao",
+    "deepseek",
+    "ai-search",
+    "geo",
+    "citations",
+    "brand-monitoring"
+  ],
+  "homepage": "https://askpull.app/en",
+  "license": "MIT",
+  "author": "AskPull <support@askpull.app>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/askpull/askpull.git",
+    "directory": "node"
+  },
+  "bugs": {
+    "url": "https://github.com/askpull/askpull/issues"
+  }
+}

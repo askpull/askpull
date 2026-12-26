@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "askpull-key",
+      "description": "AskPull API Key",
+      "password": true
+    }
+  ],
+  "servers": {
+    "askpull": {
+      "type": "http",
+      "url": "https://mcp.askpull.app/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:askpull-key}"
+      }
+    }
+  }
+}
