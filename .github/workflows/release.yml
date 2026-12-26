@@ -29,7 +29,7 @@ jobs:
         run: |
           (cd python && python -m unittest discover -s tests)
           (cd node && node --test)
-      - name: Check that the tag matches both versions
+      - name: Check that the tag matches every version
         if: github.ref_type == 'tag'
         run: |
           python - <<'PY'
@@ -39,6 +39,7 @@ jobs:
               "pyproject.toml": tomllib.load(open("python/pyproject.toml", "rb"))["project"]["version"],
               "__init__.py": re.search(r'__version__ = "(.+)"', open("python/askpull/__init__.py").read())[1],
               "package.json": json.load(open("node/package.json"))["version"],
+              "index.js": re.search(r'const version = "(.+)"', open("node/index.js").read())[1],
           }
           assert set(versions.values()) == {tag}, (tag, versions)
           PY
