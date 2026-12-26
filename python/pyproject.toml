@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "askpull"
-version = "0.1.1"
-description = "Collect answers and citations from ChatGPT, Gemini, Doubao, DeepSeek and other AI platforms with the AskPull API"
+version = "0.1.2"
+description = "Collect answers and citations from Doubao, DeepSeek, ChatGPT, Gemini and other AI platforms with the AskPull API"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "AskPull", email = "support@askpull.app" }]
-keywords = ["chatgpt", "doubao", "deepseek", "ai-search", "geo", "citations", "brand-monitoring"]
+keywords = ["doubao", "deepseek", "chatgpt", "ai-search", "geo", "citations", "brand-monitoring"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",

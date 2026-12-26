@@ -1,7 +1,7 @@
 {
   "name": "askpull",
-  "version": "0.1.1",
-  "description": "Collect answers and citations from ChatGPT, Gemini, Doubao, DeepSeek and other AI platforms with the AskPull API",
+  "version": "0.1.2",
+  "description": "Collect answers and citations from Doubao, DeepSeek, ChatGPT, Gemini and other AI platforms with the AskPull API",
   "type": "module",
   "main": "./index.js",
   "types": "./index.d.ts",
@@ -22,9 +22,9 @@
     "test": "node --test"
   },
   "keywords": [
-    "chatgpt",
     "doubao",
     "deepseek",
+    "chatgpt",
     "ai-search",
     "geo",
     "citations",

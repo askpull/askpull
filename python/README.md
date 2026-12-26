@@ -1,6 +1,6 @@
 # askpull
 
-Python client for the [AskPull API](https://askpull.app/en/docs). It collects answers, sources and citations from ChatGPT, Gemini, Perplexity, Doubao, DeepSeek, Qwen and other AI platforms. Python 3.9+, no dependencies.
+Python client for the [AskPull API](https://askpull.app/en/docs). It collects answers, sources and citations from Doubao, DeepSeek, Qwen, ChatGPT, Gemini, Perplexity and other AI platforms. Python 3.9+, no dependencies.
 
 ```bash
 pip install askpull

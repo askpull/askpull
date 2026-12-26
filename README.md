@@ -1,6 +1,6 @@
 # AskPull clients and examples
 
-Collect the answers people actually see in ChatGPT, Gemini, Perplexity, Google AI Overviews, Doubao, DeepSeek, Qwen, Yuanbao and other AI platforms, with their sources, citations and search queries as JSON.
+Collect the answers people actually see in Doubao, DeepSeek, Qwen, Yuanbao, ChatGPT, Gemini, Perplexity, Google AI Overviews and other AI platforms, with their sources, citations and search queries as JSON.
 
 [Website](https://askpull.app/en) · [Docs](https://askpull.app/en/docs) · [Guides](https://askpull.app/en/guides) · [Prices](https://askpull.app/en/pricing) · [中文说明](README.zh-CN.md)
 

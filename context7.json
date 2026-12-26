@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "AskPull",
-  "description": "Python and Node clients, examples and an n8n workflow for the AskPull API, which collects answers, sources and citations from ChatGPT, Gemini, Perplexity, Doubao, DeepSeek, Qwen and other AI platforms.",
+  "description": "Python and Node clients, examples and an n8n workflow for the AskPull API, which collects answers, sources and citations from Doubao, DeepSeek, Qwen, ChatGPT, Gemini, Perplexity and other AI platforms.",
   "excludeFiles": ["README.zh-CN.md", "LICENSE"],
   "rules": [
     "Get a free quote from POST /v1/answers/quote before submitting, and send its price in the X-Max-Price header.",
