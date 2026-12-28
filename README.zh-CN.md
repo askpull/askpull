@@ -12,7 +12,7 @@
 | [n8n](n8n) | n8n 工作流：先报价，再采集，每条回答一行 |
 | [mcp](mcp) | Claude Code、Cursor 和 VS Code 的配置 |
 
-另有独立仓库：[n8n 节点](https://github.com/askpull/n8n-nodes-askpull)、[LangChain 工具包](https://github.com/askpull/langchain-askpull)和 [Dify 插件](https://github.com/askpull/dify-plugin-askpull)（等 Dify 插件市场审核）。
+另有独立仓库：[n8n 节点](https://github.com/askpull/n8n-nodes-askpull)、[LangChain 工具包](https://github.com/askpull/langchain-askpull)和 [Dify 插件](https://github.com/askpull/dify-plugin-askpull)（[在 Dify 插件市场安装](https://marketplace.dify.ai/plugin/askpull/askpull)）。
 
 ## 开始使用
 

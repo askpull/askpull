@@ -12,7 +12,7 @@ Collect the answers people actually see in Doubao, DeepSeek, Qwen, Yuanbao, Chat
 | [n8n](n8n) | An n8n workflow: quote, collect, one row per answer |
 | [mcp](mcp) | Settings for Claude Code, Cursor and VS Code |
 
-In their own repositories: [n8n node](https://github.com/askpull/n8n-nodes-askpull), [LangChain package](https://github.com/askpull/langchain-askpull) and [Dify plugin](https://github.com/askpull/dify-plugin-askpull) (waiting for review by the Dify Marketplace).
+In their own repositories: [n8n node](https://github.com/askpull/n8n-nodes-askpull), [LangChain package](https://github.com/askpull/langchain-askpull) and [Dify plugin](https://github.com/askpull/dify-plugin-askpull) ([install it from the Dify Marketplace](https://marketplace.dify.ai/plugin/askpull/askpull)).
 
 ## Start
 
