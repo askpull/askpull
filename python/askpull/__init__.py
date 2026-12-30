@@ -8,7 +8,7 @@ import urllib.error
 import urllib.request
 import uuid
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 __all__ = ["AskPull", "AskPullError", "OverBudget"]
 
 DONE = ("completed", "partial", "failed")

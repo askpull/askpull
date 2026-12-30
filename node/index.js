@@ -2,7 +2,7 @@
 import { randomUUID } from "node:crypto";
 import { setTimeout as sleep } from "node:timers/promises";
 
-const version = "0.1.2";
+const version = "0.1.3";
 const done = ["completed", "partial", "failed"];
 
 /** The API rejected a request. Codes: https://askpull.app/en/docs/errors */

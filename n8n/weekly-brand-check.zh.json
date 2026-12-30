@@ -1,0 +1,361 @@
+{
+  "name": "AskPull：每周查品牌",
+  "nodes": [
+    {
+      "id": "1b1f0002-0000-4000-8000-000000000001",
+      "name": "Every Monday",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        -100
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1b1f0002-0000-4000-8000-000000000002",
+      "name": "Run now",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        100
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "1b1f0002-0000-4000-8000-000000000003",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"brand\": \"Sony\",\n  \"aliases\": [\n    \"索尼\"\n  ],\n  \"competitors\": [\n    \"Bose\",\n    {\n      \"brand\": \"森海塞尔\",\n      \"aliases\": [\n        \"Sennheiser\"\n      ]\n    }\n  ],\n  \"budget_usd\": 0.3,\n  \"run\": \"run-1\",\n  \"request\": {\n    \"prompts\": [\n      \"长途飞行适合哪些降噪耳机？\",\n      \"开放办公室里用什么耳机最安静？\",\n      \"2000 元左右买哪款头戴式耳机？\"\n    ],\n    \"engines\": [\n      \"doubao.web_signed_out\",\n      \"deepseek.web\",\n      \"qwen.web\"\n    ],\n    \"samples\": 3\n  }\n}",
+        "options": {}
+      }
+    },
+    {
+      "id": "1b1f0002-0000-4000-8000-000000000004",
+      "name": "Free quote",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.askpull.app/v1/answers/quote",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "1b1f0002-0000-4000-8000-000000000005",
+      "name": "Within budget?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "budget",
+              "leftValue": "={{ $json.max_price_usd }}",
+              "rightValue": "={{ $('Settings').item.json.budget_usd }}",
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "1b1f0002-0000-4000-8000-000000000006",
+      "name": "Submit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        -80
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.askpull.app/v1/answers",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Settings').item.json.request) }}",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "value": "=weekly-{{ $now.toFormat('kkkk-WW') }}-{{ $('Settings').item.json.run }}"
+            },
+            {
+              "name": "X-Max-Price",
+              "value": "={{ $json.max_price_usd }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1b1f0002-0000-4000-8000-000000000007",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        -80
+      ],
+      "webhookId": "1b1f0002-0000-4000-8000-000000000170",
+      "parameters": {
+        "amount": 30,
+        "unit": "seconds"
+      }
+    },
+    {
+      "id": "1b1f0002-0000-4000-8000-000000000008",
+      "name": "Read task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        -80
+      ],
+      "parameters": {
+        "url": "=https://api.askpull.app{{ $('Submit').item.json.status_url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {}
+      }
+    },
+    {
+      "id": "1b1f0002-0000-4000-8000-000000000009",
+      "name": "Finished?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        -80
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "finished",
+              "leftValue": "={{ ['completed', 'partial', 'failed'].includes($json.status) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "1b1f0002-0000-4000-8000-000000000010",
+      "name": "Report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1760,
+        -160
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.askpull.app/v1/reports/visibility",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ task_ids: [$json.task_id], brand: $('Settings').item.json.brand, aliases: $('Settings').item.json.aliases, competitors: $('Settings').item.json.competitors }) }}",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth"
+      }
+    },
+    {
+      "id": "1b1f0002-0000-4000-8000-000000000011",
+      "name": "Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        -160
+      ],
+      "parameters": {
+        "jsCode": "// 每个平台一行。把 text 发到飞书、企业微信、邮件或表格。\nconst { brand, request } = $('Settings').first().json;\nconst percent = (v) => Math.round(v * 100) + '%';\nconst rows = $input.first().json.rows.filter((row) => request.engines.includes(row.engine));\nconst lines = rows.map((row) => {\n  const rate = row.mention_rate;\n  if (!rate) return `${row.engine}：没有采到回答`;\n  const others = row.brands\n    .filter((b) => b.brand !== brand && b.mention_rate)\n    .map((b) => `${b.brand} ${b.mention_rate.count} 条`)\n    .join('，');\n  const seen = `${row.engine}：${rate.sample_size} 条回答里有 ${rate.count} 条`;\n  const share = rate.enough\n    ? `（${percent(rate.value)}，区间 ${percent(rate.low)} 至 ${percent(rate.high)}）`\n    : '（还不够算比例）';\n  return seen + share + (others ? `。竞品：${others}` : '');\n});\nreturn [{ json: { text: `提到 ${brand} 的回答：\\n` + lines.join('\\n'), rows } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Every Monday": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run now": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Free quote",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Free quote": {
+      "main": [
+        [
+          {
+            "node": "Within budget?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Within budget?": {
+      "main": [
+        [
+          {
+            "node": "Submit",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Submit": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Read task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read task": {
+      "main": [
+        [
+          {
+            "node": "Finished?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finished?": {
+      "main": [
+        [
+          {
+            "node": "Report",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Report": {
+      "main": [
+        [
+          {
+            "node": "Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Shanghai"
+  },
+  "active": false
+}

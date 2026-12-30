@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "askpull"
-version = "0.1.2"
-description = "Collect answers and citations from Doubao, DeepSeek, ChatGPT, Gemini and other AI platforms with the AskPull API"
+version = "0.1.3"
+description = "采集豆包、DeepSeek、ChatGPT 等 AI 的回答和引用来源。Collect answers and citations from Doubao, DeepSeek, ChatGPT, Gemini and other AI platforms with the AskPull API"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"

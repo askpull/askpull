@@ -2,6 +2,8 @@
 
 Python client for the [AskPull API](https://askpull.app/en/docs). It collects answers, sources and citations from Doubao, DeepSeek, Qwen, ChatGPT, Gemini, Perplexity and other AI platforms. Python 3.9+, no dependencies.
 
+[AskPull API](https://askpull.app/docs) 的 Python 客户端，采集豆包、DeepSeek、千问、ChatGPT、Gemini、Perplexity 等 AI 的回答、来源和引用。不需要各平台的账号，没采到的回答不收费。中文文档见[快速开始](https://askpull.app/docs)和[常见问题](https://askpull.app/questions)。
+
 ```bash
 pip install askpull
 export ASKPULL_KEY="ap_..."   # https://askpull.app/console#/keys

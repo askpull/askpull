@@ -9,7 +9,7 @@ Collect the answers people actually see in Doubao, DeepSeek, Qwen, Yuanbao, Chat
 | [python](python) | Python client, no dependencies, Python 3.9+ |
 | [node](node) | Node client with types, no dependencies, Node 18+ |
 | [examples](examples) | Complete scripts: citations, Doubao app and website, brand mention rate |
-| [n8n](n8n) | An n8n workflow: quote, collect, one row per answer |
+| [n8n](n8n) | n8n workflows: a weekly brand check, and one row per answer |
 | [mcp](mcp) | Settings for Claude Code, Cursor and VS Code. There is also a [plugin with four skills](https://github.com/askpull/askpull-plugin) and a [local MCP server](https://www.npmjs.com/package/askpull-mcp) |
 
 In their own repositories: [n8n node](https://github.com/askpull/n8n-nodes-askpull), [LangChain package](https://github.com/askpull/langchain-askpull) and [Dify plugin](https://github.com/askpull/dify-plugin-askpull) ([install it from the Dify Marketplace](https://marketplace.dify.ai/plugin/askpull/askpull)).
